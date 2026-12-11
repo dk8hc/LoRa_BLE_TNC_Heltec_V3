@@ -28,11 +28,11 @@ GPS-Modul und Board benötigen eine gemeinsame Masse. Der GPS-TX-Ausgang wird mi
 ### Funk- und Trackerbetrieb
 
 - LoRa: 433,775 MHz, SF12, BW 125 kHz, CR 4/5, CRC an, 10 dBm.
-- GPS-Positionsbaken nutzen `DK8HC-15`, APRS-Personensymbol `/[` und den Pfad `APZ8HC,WIDE1-1` (über die Befehle konfigurierbar).
+- GPS-Positionsbaken nutzen `N0CALL-15`, APRS-Personensymbol `/[` und den Pfad `APZ8HC,WIDE1-1` (über die Befehle konfigurierbar).
 - SmartBeaconing: langsam 15 min unter 15 km/h; schnell 60 s ab 60 km/h. Dazwischen gelten die Stützpunkte 15 km/h → 900 s, 20 → 180 s, 30 → 120 s, 45 → 80 s und 60 → 60 s. Eine erkannte Kursänderung kann nach der Turn-Time von 20 s eine zusätzliche Bake auslösen; Turn-Winkel 66°, Slope 255.
 - Der Positionsbericht überträgt keinen Kurs, keine Geschwindigkeit und keine Höhe. Geschwindigkeit wird intern für SmartBeaconing verwendet und auf Displayseite 3 angezeigt.
 - Das Statuspaket wird beim Aktivieren, nach einem Neustart mit gespeichertem Tracker-On und anschließend nach jeweils zehn Positionsbaken gesendet.
-- APRS-Nachrichten werden nur verarbeitet, wenn Empfänger und Absender denselben Rufzeichenstamm wie der Tracker `DK8HC` haben; die SSID darf abweichen. Damit wird zum Beispiel eine Nachricht von `DK8HC-8` an `DK8HC-15` verarbeitet, eine Nachricht von `DN4HC-5` dagegen ignoriert. Nachrichten mit Message-ID erhalten ein Standard-ACK. Auf `Position` antwortet der Tracker mit Koordinaten, Kurs und Geschwindigkeit; auf `Status` mit Position, Akkuspannung und Prozentwert. Eine ACK-Bestätigung ist nur möglich, wenn die eingehende Nachricht eine Message-ID enthält.
+- APRS-Nachrichten werden nur verarbeitet, wenn Empfänger und Absender denselben Rufzeichenstamm wie der Tracker `N0CALL` haben; die SSID darf abweichen. Damit wird zum Beispiel eine Nachricht von `N0CALL-8` an `N0CALL-15` verarbeitet, eine Nachricht von `DN4HC-5` dagegen ignoriert. Nachrichten mit Message-ID erhalten ein Standard-ACK. Auf `Position` antwortet der Tracker mit Koordinaten, Kurs und Geschwindigkeit; auf `Status` mit Position, Akkuspannung und Prozentwert. Eine ACK-Bestätigung ist nur möglich, wenn die eingehende Nachricht eine Message-ID enthält.
 - Der Trackerstatus (On/Off), Rufzeichen, Beacontext und Statustext werden im nichtflüchtigen ESP32-Speicher gespeichert.
 
 ### Display und PRG-Taste
@@ -49,7 +49,7 @@ Kurzer Druck wechselt durch Status, Akku, GPS, LoRa-Tracker und Shutdown. Auf Se
 | `gpsraw` | Letzten empfangenen NMEA-Satz anzeigen |
 | `status` | Ein Statuspaket manuell senden |
 | `beacon` | Eine aktuelle Positionsbake mit gespeichertem Beacontext senden |
-| `Call=DK8HC-15` | Rufzeichen setzen und speichern |
+| `Call=N0CALL-15` | Rufzeichen setzen und speichern |
 | `Beacontext=Chris, H44, $volt, $prozent` | Beacontext setzen und speichern |
 | `Statustext=LoRa HeltecV3 Tracker mit BLE TNC` | Statustext setzen und speichern |
 
@@ -69,7 +69,7 @@ Beispiele für selektive Werte: `Beacontext=Akku $volt` sendet nur die Spannung;
 Beispiel für einen Positionsbericht:
 
 ```text
-DK8HC-15>APZ8HC,WIDE1-1:=5245.59N/00932.82E/[Chris, H44, 4.087V, 087%
+N0CALL-15>APZ8HC,WIDE1-1:=5245.59N/00932.82E/[Chris, H44, 4.087V, 087%
 ```
 
 ### Disclaimer 
@@ -104,11 +104,11 @@ Connect GPS ground to board ground. Connect GPS TX to GPIO4; GPS RX on GPIO5 is 
 ### Radio and tracker behavior
 
 - LoRa: 433.775 MHz, SF12, 125 kHz bandwidth, CR 4/5, CRC enabled, 10 dBm.
-- GPS position beacons use `DK8HC-15`, the APRS person symbol `/[`, and path `APZ8HC,WIDE1-1` (configurable through serial commands).
+- GPS position beacons use `N0CALL-15`, the APRS person symbol `/[`, and path `APZ8HC,WIDE1-1` (configurable through serial commands).
 - SmartBeaconing: slow rate 15 min below 15 km/h; fast rate 60 s from 60 km/h. Between them, the rate points are 15 km/h → 900 s, 20 → 180 s, 30 → 120 s, 45 → 80 s, and 60 → 60 s. A detected turn can trigger an additional beacon after the 20 s turn time; turn angle 66°, slope 255.
 - Position reports do not transmit course, speed, or altitude. Speed is used internally for SmartBeaconing and shown on display page 3.
 - The status packet is sent when tracking is enabled, after reboot if tracking was saved as On, and then after every ten position beacons.
-- APRS messages are processed only when both the recipient and sender have the same callsign base as tracker `DK8HC`; SSIDs may differ. For example, a message from `DK8HC-8` to `DK8HC-15` is processed, while a message from `DN4HC-5` is ignored. Messages with an ID receive a standard APRS ACK. `Position` replies with coordinates, course, and speed; `Status` replies with position, battery voltage, and percentage. An ACK can only be sent when the incoming message has an ID.
+- APRS messages are processed only when both the recipient and sender have the same callsign base as tracker `N0CALL`; SSIDs may differ. For example, a message from `N0CALL-8` to `N0CALL-15` is processed, while a message from `DN4HC-5` is ignored. Messages with an ID receive a standard APRS ACK. `Position` replies with coordinates, course, and speed; `Status` replies with position, battery voltage, and percentage. An ACK can only be sent when the incoming message has an ID.
 - Tracker On/Off state, callsign, beacon text, and status text are stored in nonvolatile ESP32 memory.
 
 ### Display and PRG button
@@ -125,7 +125,7 @@ Open the serial monitor at **115200 baud** and send commands terminated by a new
 | `gpsraw` | Show the last received NMEA sentence |
 | `status` | Manually transmit a status packet |
 | `beacon` | Send one current position beacon with the saved beacon text |
-| `Call=DK8HC-15` | Set and save the callsign |
+| `Call=N0CALL-15` | Set and save the callsign |
 | `Beacontext=Chris, H44, $volt, $prozent` | Set and save the beacon text |
 | `Statustext=LoRa HeltecV3 Tracker mit BLE TNC` | Set and save the status text |
 
@@ -145,7 +145,7 @@ Examples for selecting values: `Beacontext=Battery $volt` sends voltage only; `S
 Example position report:
 
 ```text
-DK8HC-15>APZ8HC,WIDE1-1:=5245.59N/00932.82E/[Chris, H44, 4.087V, 087%
+N0CALL-15>APZ8HC,WIDE1-1:=5245.59N/00932.82E/[Chris, H44, 4.087V, 087%
 ```
 
 ### Disclaimer
